@@ -196,4 +196,4 @@ http://192.168.30.53/live?port=1935&app=myapp&stream=home
 
 <img src="https://zz--blog-oss.oss-cn-beijing.aliyuncs.com/%E6%B5%B7%E5%BA%B7java-demo/11.jpg">
 
-注：转载请注明出处；
+注：转载请注明出处:
