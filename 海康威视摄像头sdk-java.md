@@ -9,6 +9,7 @@ categories:
 
 ---
 
+
 ### 一：下载海康JAVA-DEMO
 
 我开发环境是window10-64位 IDEA  JDK1.8 的 和  mac  IDEA  JDK1.8
@@ -16,9 +17,18 @@ demo下载地址 https://www.hikvision.com/cn/download_more_570.html
 
 <!--more-->
 
+
+
 1：下载完成以后，必须认真看完这个txt，不然后面可能会出现“dll缺失”和“sdk文件不存在”这种异常
 
 <img src="https://zz--blog-oss.oss-cn-beijing.aliyuncs.com/%E6%B5%B7%E5%BA%B7java-demo/1.jpg">
+
+example.jar, jna.jar打入pom中
+###
+```shell
+mvn install:install-file -Dfile=F:\github\zzx-hikvision-Java-demo\jna.jar -DgroupId=com.sun.jna -DartifactId=test -Dversion=1.0 -Dpackaging=jar
+mvn install:install-file -Dfile=F:\github\zzx-hikvision-Java-demo\examples.jar -DgroupId=com.sun.jna.examples -DartifactId=test -Dversion=1.0 -Dpackaging=jar
+```
 
 
 
@@ -198,6 +208,7 @@ http://192.168.30.53/live?port=1935&app=myapp&stream=home
 
 <img src="https://zz--blog-oss.oss-cn-beijing.aliyuncs.com/%E6%B5%B7%E5%BA%B7java-demo/11.jpg">
 
+### 注意
 > 对于直播来说，可以采用`rtsp-rtmp`这种方案来实现。但是对于历史回放功能，采用rtsp指令带starttime和endtime参数来进行回放时，因为nvr带宽限制，会出现带宽不足的错误。所以目前没有想到更好的解决方案。故采用海康sdk二次开发，捕获到直播流或者历史流数据，自己转封装推成rtmp。
 
 这个问题，我上次在对接的时候遇到了。咨询了海康的技术专家。说这个没办法解决。不过我在网上检索的时候，看到一篇博客。
