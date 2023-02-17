@@ -192,8 +192,16 @@ http://192.168.30.53/live?port=1935&app=myapp&stream=home
 
 <img src="https://zz--blog-oss.oss-cn-beijing.aliyuncs.com/%E6%B5%B7%E5%BA%B7java-demo/10.jpg">
 
+
+
 ### 上传到git的代码经测试无误，flv测试跟rtmp类型，就不做演示了
 
 <img src="https://zz--blog-oss.oss-cn-beijing.aliyuncs.com/%E6%B5%B7%E5%BA%B7java-demo/11.jpg">
+
+> 对于直播来说，可以采用`rtsp-rtmp`这种方案来实现。但是对于历史回放功能，采用rtsp指令带starttime和endtime参数来进行回放时，因为nvr带宽限制，会出现带宽不足的错误。所以目前没有想到更好的解决方案。故采用海康sdk二次开发，捕获到直播流或者历史流数据，自己转封装推成rtmp。
+
+这个问题，我上次在对接的时候遇到了。咨询了海康的技术专家。说这个没办法解决。不过我在网上检索的时候，看到一篇博客。
+1. [使用rtsp带starttime和endtime进行历史回放报453 Not Enough Bandwidth（带宽不足）](https://blog.csdn.net/weixin_40777510/article/details/106802234)
+2. [使用JavaCV开发的rtsp流转http-flv(rtmp也支持但不建议)流并进行推流的流媒体服务](https://gitee.com/banmajio/RTSPtoHTTP-FLV)
 
 注：转载请注明出处:[zzx-hikvision-java-demo](https://github.com/xinyiPig/zzx-hikvision-Java-demo/wiki/%E6%B5%B7%E5%BA%B7%E5%A8%81%E8%A7%86%E6%91%84%E5%83%8F%E5%A4%B4sdk-java)
